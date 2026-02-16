@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xlientz Offc</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html,body{
+height:100%;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+body{
+background:radial-gradient(circle at top,#1e3a8a,#0f172a 60%);
+color:white;
+}
+
+/* ===== NAVBAR ===== */
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(15,23,42,0.7);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+header h1{
+color:#38bdf8;
+text-shadow:0 0 15px #38bdf8;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:0.3s;
+font-weight:500;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* ===== SECTION ===== */
+section{
+width:100%;
+min-height:100vh;
+padding:140px 10% 100px;
+display:none;
+flex-direction:column;
+align-items:center;
+text-align:center;
+animation:slide 0.5s ease;
+}
+
+section.active{
+display:flex;
+}
+
+@keyframes slide{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== BUTTON ===== */
+.btn{
+padding:12px 30px;
+margin:10px;
+border-radius:30px;
+background:#38bdf8;
+color:black;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 0 15px rgba(56,189,248,0.5);
+}
+
+.btn:hover{
+background:#0ea5e9;
+transform:scale(1.08);
+box-shadow:0 0 25px rgba(56,189,248,0.8);
+}
+
+/* ===== STATS ===== */
+.stats{
+margin-top:60px;
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.stat-box{
+background:rgba(255,255,255,0.05);
+padding:30px 45px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+transition:0.4s;
+border:1px solid rgba(56,189,248,0.2);
+}
+
+.stat-box:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(56,189,248,0.4);
+}
+
+.stat-box h3{
+font-size:40px;
+color:#38bdf8;
+text-shadow:0 0 10px #38bdf8;
+}
+
+.stat-box p{
+color:#cbd5e1;
+margin-top:10px;
+}
+
+/* ===== CARDS ===== */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+width:100%;
+margin-top:50px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+transition:0.4s;
+border:1px solid rgba(56,189,248,0.2);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(56,189,248,0.4);
+}
+
+.price{
+color:#38bdf8;
+font-weight:bold;
+margin:20px 0;
+font-size:18px;
+}
+
+/* ===== FLOAT WA ===== */
+.wa-float{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+padding:15px 18px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+box-shadow:0 0 15px rgba(0,0,0,0.4);
+z-index:999;
+transition:0.3s;
+}
+
+.wa-float:hover{
+transform:scale(1.1);
+}
+
+/* ===== FOOTER ===== */
+footer{
+text-align:center;
+padding:20px;
+background:rgba(15,23,42,0.7);
+backdrop-filter:blur(15px);
+font-size:14px;
+color:#cbd5e1;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Xlientz Offc</h1>
+<nav>
+<a href="#" onclick="goHome()">Home</a>
+<a href="#" onclick="showHosting()">Hosting</a>
+<a href="#" onclick="showServices()">Services</a>
+<a href="https://wa.me/62881037579400">CS</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<h2 style="font-size:48px;">Premium Hosting & Developer</h2>
+<p style="margin:20px 0;color:#cbd5e1;">Minecraft • SAMP • Bot • Custom Script</p>
+
+<a href="#" class="btn" onclick="showHosting()">Hosting</a>
+<a href="#" class="btn" onclick="showServices()">Layanan Lainnya</a>
+
+<div class="stats">
+<div class="stat-box">
+<h3 class="counter" data-target="50">0</h3>
+<p>Orderan Berhasil</p>
+</div>
+<div class="stat-box">
+<h3 class="counter" data-target="50">0</h3>
+<p>Testimoni</p>
+</div>
+<div class="stat-box">
+<h3 class="counter" data-target="73">0</h3>
+<p>Project Selesai</p>
+</div>
+</div>
+</section>
+
+<!-- HOSTING -->
+<section id="hosting">
+<h2 style="font-size:40px;">Hosting Services</h2>
+<div class="cards">
+<div class="card">
+<h3>Minecraft Hosting</h3>
+<div class="price">Mulai 5K/Bulan</div>
+<a href="https://wa.me/62881037579400?text=Order%20Minecraft" class="btn">Order</a>
+</div>
+<div class="card">
+<h3>SAMP Hosting</h3>
+<div class="price">Mulai 5K/Bulan</div>
+<a href="https://wa.me/62881037579400?text=Order%20SAMP" class="btn">Order</a>
+</div>
+<div class="card">
+<h3>Bot Hosting</h3>
+<div class="price">Mulai 1K/Bulan</div>
+<a href="https://wa.me/62881037579400?text=Order%20Bot" class="btn">Order</a>
+</div>
+</div>
+<a href="#" class="btn" onclick="goHome()">← Kembali</a>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 style="font-size:40px;">Layanan Developer</h2>
+<div class="cards">
+<div class="card">
+<h3>Setup & Fix Bot</h3>
+<div class="price">Harga Sesuai Kesulitan</div>
+<a href="https://wa.me/62881037579400?text=Setup%20Bot" class="btn">Order</a>
+</div>
+<div class="card">
+<h3>Custom Script</h3>
+<div class="price">Request Sesuai Fitur</div>
+<a href="https://wa.me/62881037579400?text=Custom%20Script" class="btn">Order</a>
+</div>
+<div class="card">
+<h3>Full Bot Developer</h3>
+<div class="price">Mulai 5K</div>
+<a href="https://wa.me/62881037579400?text=Bot%20Developer" class="btn">Order</a>
+</div>
+</div>
+<a href="#" class="btn" onclick="goHome()">← Kembali</a>
+</section>
+
+<footer>
+© <span id="year"></span> Xlientz Offc | xlientzstore@gmail.com
+</footer>
+
+<a href="https://wa.me/62881037579400" class="wa-float">💬</a>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function switchPage(id){
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
+}
+
+function showHosting(){switchPage("hosting")}
+function showServices(){switchPage("services")}
+function goHome(){switchPage("home")}
+
+/* Counter */
+const counters=document.querySelectorAll('.counter');
+counters.forEach(counter=>{
+const update=()=>{
+const target=+counter.getAttribute('data-target');
+const current=+counter.innerText;
+const inc=target/80;
+if(current<target){
+counter.innerText=Math.ceil(current+inc);
+setTimeout(update,20);
+}else{
+counter.innerText=target+"+";
+}
+}
+update();
+});
+</script>
+
+</body>
+</html>
